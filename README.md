@@ -19,9 +19,10 @@ release evidence; the VM controller remains local to the maintainer workspace.
 
 The maintainer's read-only `check.py` inventory and detailed `policy.json` stay
 in the local workspace. They are not part of this repository. Run the
-inventory there to compare declared settings with the current GitHub state;
-review any difference before an authorized settings change. The command does
-not apply settings, dispatch workflows, publish releases, or change branches.
+inventory there to compare declared application-repository settings with
+the current GitHub state. The [maintenance policy](MAINTENANCE_POLICY.md)
+describes the separate documentation-repository checks. Review differences
+before any authorized settings change.
 From that workspace, maintainers can use:
 
 ```bash

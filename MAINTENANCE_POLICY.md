@@ -229,9 +229,9 @@ Keep those features enabled, but verify actual graph ingestion before claiming
 coverage. An empty or closed alert list is not a clean dependency assessment.
 
 The four JavaScript repositories retain their existing weekly and manual
-security workflows. Their OSV path scans both lockfile documents, including the
-native package-manager bootstrap graph, project direct/transitive dependencies,
-and the checked-out core submodule where applicable. Review the actual scan and
+security workflows. Their OSV path scans the checked-in lockfile documents,
+including a native package-manager bootstrap graph where present and the
+checked-out core submodule where applicable. Review the actual scan and
 report steps, job summary, and uploaded SARIF in GitHub Code Scanning. A
 successful changed-path job that skipped scanning is not a fresh assessment;
 reuse an earlier scan only after comparing its relevant inputs. Retrieval,
