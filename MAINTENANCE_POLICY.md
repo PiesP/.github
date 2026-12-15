@@ -262,29 +262,30 @@ matrices in the review record rather than treating package counts as invariants.
 
 Vite+ is the selected integrated toolchain for applicable JS/TS development,
 formatting, linting, testing, type checking, runtime selection, installation and
-routine task orchestration. The complete implementation and final reconciliation
-are tracked in [the Vite+ migration program](https://github.com/PiesP/.github/issues/29)
-and its linked project issues. The earlier adoption and mutation retirement in
+routine task orchestration. The [Vite+ migration closeout](https://github.com/PiesP/.github/issues/29#issuecomment-6444751707)
+records the original rollout and its verification limits. The earlier adoption
+and mutation retirement in
 [`browser-core` #69](https://github.com/PiesP/browser-core/issues/69),
 [`yt-live-chat-overlay` #256](https://github.com/PiesP/yt-live-chat-overlay/issues/256),
-[`xcom-enhanced-gallery` #323](https://github.com/PiesP/xcom-enhanced-gallery/issues/323),
+[`xcom-enhanced-gallery` #323](https://github.com/PiesP/xcom-enhanced-gallery/issues/323)
 and [`wasm-motion-converter` #346](https://github.com/PiesP/wasm-motion-converter/issues/346)
-remain historical implementation evidence. Adopt this policy before the child
-stages; the program tracker stays open until final reconciliation and does not
-block child implementation while open.
+remain historical implementation evidence.
+
 Each repository's manifest, lockfile and contributor command catalog own its exact
 selected version, commands, retained-tool reasons and verification evidence.
 The final ownership contract for `browser-core`, dropconvert, XCOM and YT assigns
 environment selection, frozen installs, routine tasks, native formatting and
 linting, static and type-import cycle checks, Node and Browser Mode tests, and
 integrated type checking to Vite+. Its selected pnpm backend and narrowly scoped
-managed-Vite peer allowances remain implementation components. The reviewed
-`setup-project` Action at `38cd1cb18c9c37e57e8b53a98e811450bb1a18fc`,
-consumer runtime `packages/core` gitlinks at
-`b783358a3dd3bf167cf89a6df550166ded36dbd1`, and each scanner helper's
-immutable source pin have separate ownership. Record actual source revisions,
-hosted checks and prepared-VM results in the program tracker and child issues;
-this policy does not mark pending stages as passed.
+managed-Vite peer allowances remain implementation components.
+
+For each consumer revision, read the `setup-project` Action SHA from the
+calling workflow, the runtime `packages/core` gitlink from the Git tree and
+the scanner helper and metadata revisions from the security workflow. These
+pins advance independently. Follow [Core's rollout procedure](https://github.com/PiesP/browser-core/blob/master/automation/README.md#versioning-and-rollout)
+when changing shared automation. Record the selected revisions, hosted checks,
+applicable prepared-VM results and remaining gaps in the owning issue or PR.
+
 Vite+ owns its managed Vite, Vitest, coverage and core-tool versions. Keep Vite+
 update proposals visible for reviewed, aligned toolchain changes; exclude only
 ordinary version-update proposals for managed components. Keep security alerts
