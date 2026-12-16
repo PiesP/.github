@@ -1,0 +1,57 @@
+{
+  "source": "2aa5e431a4a4200c204aefe6169cc7e1f2df706a",
+  "parser": "wasmparser 0.255.0 Validator and Operator proposal counts per code section",
+  "flags": "scalar -simd128, auto and explicit +simd128, all -relaxed-simd",
+  "modules": [
+    {
+      "file": "gif-scalar-quantizer-auto.wasm",
+      "sha256": "441b2635c5e9f45edb02d323a4fc83f35e6bc5b8de2823d690b70ebddab62f3f",
+      "bytes": 28464,
+      "strictSimd": 86
+    },
+    {
+      "file": "gif-scalar-quantizer-explicit.wasm",
+      "sha256": "b0df7eedb04dba9ababd60e1e68e77fdf826e03db8c53668627a0637f78007dc",
+      "bytes": 28797,
+      "strictSimd": 105
+    },
+    {
+      "file": "gif-scalar-quantizer-scalar.wasm",
+      "sha256": "cabcb38c311ae5ef7fbebb3d12f7469b8d5b519052839f37cf27e5b4b5171076",
+      "bytes": 28886,
+      "strictSimd": 0
+    },
+    {
+      "file": "owned-vp8-auto.wasm",
+      "sha256": "32f3041081c6f0ee6be6cd3d020144f41e3e5c8dd516f0b713367784a30df1d4",
+      "bytes": 308935,
+      "strictSimd": 3437
+    },
+    {
+      "file": "owned-vp8-explicit.wasm",
+      "sha256": "5e3d79a2ea8aface5d2e0df5ebdec95931dfaba199b55968ef3de2c24ad65d51",
+      "bytes": 308882,
+      "strictSimd": 3443
+    },
+    {
+      "file": "owned-vp8-scalar.wasm",
+      "sha256": "d29d9493939dd77aa3346756b6a639c3386780094f5c9112763293e99b9189f4",
+      "bytes": 314572,
+      "strictSimd": 0
+    }
+  ],
+  "input": "Advance unsigned 32-bit state from 42 by 1664525 * state + 1013904223 per random byte, taking the high byte. Continue across both suites in listed order.",
+  "vp8": "RGBA, alpha 255. For each 16x16, 31x17, 64x48, 127x95 and quality 60,75,85 use random RGB, alternating black and white runs of eight pixels starting black, then gray 128.",
+  "gif": "For each palette size 1,2,3,7,16,63,128,255,256 and pixel count 1,17,4096 use random RGBA then random RGB palette, all zero input and palette, then random RGBA and constant 127 palette. Check highest index on ties.",
+  "concatenatedOutputSha256": {
+    "vp8": "773166ed331099f517c108e539a9c30e51c6397aaa799f5a57bbd0979ca4891a",
+    "gif": "ac19a15485181fa8d808d8177b9204012cfadeb91a72bd72fae1bf2656f03208"
+  },
+  "privateSourceSha256": {
+    "change.py": "c24750ab8503a0ed27174937a3a902b811f943e3e3971bfb82c6d38eec5ed431",
+    "compare.mjs": "024b545e2e1590263add9359893794482c6671c55f3870400867869e7d3066fb",
+    "src/main.rs": "7322fb414755bdb6ed09ffcb401e7fc2bb08f8eef0a636b8583a1ea2074a12df",
+    "build": "f10ea5ccfb1f85c5867f050ea693650aa7618522d0f5ceb8c29016c49700abf7",
+    "explicit": "67b798bf68e94db52cf0e87899f380c2ff5a2f562d9d9ae01fc5288b703d6633"
+  }
+}
