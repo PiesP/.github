@@ -82,6 +82,29 @@ On Node 24.22.3, the ordinary read returned the four original bytes and a 65,536
 
 </details>
 
+### Selecting Wasm features
+
+For a kernel or compiler change, bind the source revision, compiler, target flags and module SHA-256 to the comparison. Decode the final code sections with a Wasm parser. Check imports, memory count, address width, sharing and limits separately. A flag permits an instruction. A static count establishes its presence. Only a workload trace establishes execution on a particular route.
+
+Compare scalar, compiler-vectorized and explicit strict SIMD builds on identical inputs when vectorization is the hypothesis. Check exact bytes, tie breaking, tails and cancellation before scoring the full route. Record which engines actually compile and run each artifact. Keep relaxed operations out of exact-output paths unless all permitted results preserve the contract. [Core 3.0](https://webassembly.org/news/2025-09-17-wasm-3.0/) allows implementation-dependent results for some operands.
+
+Keep the converter's import-free modules and browser-owned I/O. Revisit multiple memories for measured lifetime isolation, accounting for all live memories together. Revisit Memory64 for a demonstrated address-space limit. Neither supplies a safe save destination. Require a concrete component host and account for adapters before introducing [WASI async](https://github.com/WebAssembly/WASI/releases/tag/v0.3.0). [WASI 0.3.3 cooperative threads](https://github.com/WebAssembly/WASI/releases/tag/v0.3.3) execute one at a time per instance.
+
+### Converter instruction and output comparison
+
+At [2aa5e431](https://github.com/PiesP/wasm-motion-converter/tree/2aa5e431a4a4200c204aefe6169cc7e1f2df706a), Rust 1.100.1 release builds for `wasm32-unknown-unknown` reproduced the shipped VP8 auto and GIF scalar bytes. All three shipped modules have zero imports and one unshared 32-bit memory. VP8 and demux declare maxima of 192 and 64 MiB respectively. GIF has no declared maximum, so keep the host's capacity checks. Demux contains no SIMD operators.
+
+| Kernel | Scalar | Auto | Explicit |
+| --- | ---: | ---: | ---: |
+| VP8 strict SIMD operators | 0 | 3,437 | 3,443 |
+| GIF strict SIMD operators | 0 | 86 | 105 |
+
+The [comparison record](evidence/wasm-kernels.json) identifies the six modules. The private VP8 prototype scores eight differences at a time for 8×8 and 16×16 tiles. The GIF prototype compares pairs of palette entries in reverse order with the higher index winning ties. Both use signed 16-bit differences and 32-bit dot products. Node 26.15.0 matched all three builds on 36 raw VP8 payloads and 81 GIF index arrays. These synthetic comparisons establish neither a speedup nor full GIF file parity.
+
+- [#599](https://github.com/PiesP/wasm-motion-converter/issues/599) and [#601](https://github.com/PiesP/wasm-motion-converter/issues/601) retain production builds pending full workload, saved output, resource and installed-browser evidence. Keep the VP8 pricing change separate. Compare GIF mapping together with the cost of the surrounding pixel passes.
+- [#600](https://github.com/PiesP/wasm-motion-converter/issues/600) keeps native operations under the browser owner. Hold the GIF destination until the copy settles. Suppress WebP publication on cancellation during final readback. Exercise late success and failure separately. A controlled promise does not establish native Stop latency.
+- For Gallery preserve Blob ownership when comparing CRC or metadata kernels. For Overlay isolate batched placement from Canvas measurement and presentation. Keep the existing product acceptance thresholds.
+
 ### Decisions and completion
 
 | State | Next action or completion condition |
