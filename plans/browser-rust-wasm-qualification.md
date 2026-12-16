@@ -101,6 +101,26 @@ At [2aa5e431](https://github.com/PiesP/wasm-motion-converter/tree/2aa5e431a4a420
 
 The [comparison record](evidence/wasm-kernels.json) identifies the six modules. The private VP8 prototype scores eight differences at a time for 8×8 and 16×16 tiles. The GIF prototype compares pairs of palette entries in reverse order with the higher index winning ties. Both use signed 16-bit differences and 32-bit dot products. Node 26.15.0 matched all three builds on 36 raw VP8 payloads and 81 GIF index arrays. These synthetic comparisons establish neither a speedup nor full GIF file parity.
 
+#### Owner and control frame diagnostics
+
+[Converter c8f5f4c7](https://github.com/PiesP/wasm-motion-converter/commit/c8f5f4c78b156b45badac1e0215c93afd3e012a5) changed only tests since the module comparison. The same six modules ran under WSL Node 26.15.0. FFmpeg 7.1.6 supplied RGBA once per input. GIF used 128 colors, dither strength 8 and depth 7, including the small input whose product control uses low quality. VP8 used quality 75 and layout 0.
+
+Each row measures one batch from input admission through copied output. GIF includes prepared pixels, palette generation, copied indices and LZW. VP8 includes ABI driver yields. Exclude compilation, construction, decode and hashes. A and Q are separate shipping instances. B switches the compiler SIMD setting. D uses explicit SIMD. After two conditioning rounds in AQDB order, repeat AQDB, QBAD, BDQA, DABQ twice. All 200 observations matched their batch's output hashes and linear memory capacity.
+
+| Batch | A median ms | A−Q ms | A−B ms | A−D ms | Linear bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GIF small frame 4 | 1.314 | −0.022 ±0.048 | −0.702 ±0.077 | −0.801 ±0.029 | 3,211,264 |
+| GIF owner frames 0, 335, 670 | 24.951 | −0.064 ±0.300 | −2.073 ±0.376 | −2.890 ±0.716 | 5,242,880 |
+| VP8 small frame 4 | 5.666 | +0.235 ±0.382 | −0.118 ±0.315 | +0.005 ±0.238 | 1,376,256 |
+| VP8 owner frames 0, 335, 670 | 206.990 | +1.125 ±5.681 | −8.571 ±5.598 | −2.392 ±4.513 | 6,553,600 |
+| VP8 V8.webm frame 96 | 191.934 | −0.928 ±1.412 | −15.520 ±0.624 | +0.751 ±1.634 | 22,478,848 |
+
+Differences show paired median ± median absolute deviation (MAD) in milliseconds over eight warm rounds. Positive favors the alternative. Treat differences within the larger of three paired MADs and absolute A−Q median plus three A−Q MADs as unresolved. This diagnostic rule guides investigation only.
+
+Keep VP8 compiler SIMD. Disabling it cost 15.52 ms on the V8 frame. Explicit tile scoring showed no resolved benefit. Keep GIF scalar. Both SIMD builds were slower on both inputs. In a separate 80-observation replay with matching outputs, the owner batch spent an additional 1.92 ms (B) and 2.08 ms (D) in quantization. Profile palette generation separately before changing mapping again.
+
+A separate writer check resampled the owner input at 12 fps and passed 134 frames through the retained mapper, deferred compression and owned writer. All three GIF builds produced identical 25,467,151-byte files in memory. FFprobe verified each 720×720 frame and its presentation timestamp. FFmpeg decoded all frames to matching RGBA checksums. Linear capacity grew from 3 to 6 MiB in each instance. The fixed cadence bypassed browser frame selection. Native saves, conversion latency and whole-process peaks remain unqualified under [#57](https://github.com/PiesP/.github/issues/57).
+
 - [#599](https://github.com/PiesP/wasm-motion-converter/issues/599) and [#601](https://github.com/PiesP/wasm-motion-converter/issues/601) retain production builds pending full workload, saved output, resource and installed-browser evidence. Keep the VP8 pricing change separate. Compare GIF mapping together with the cost of the surrounding pixel passes.
 - [#600](https://github.com/PiesP/wasm-motion-converter/issues/600) keeps native operations under the browser owner. Hold the GIF destination until the copy settles. Suppress WebP publication on cancellation during final readback. Exercise late success and failure separately. A controlled promise does not establish native Stop latency.
 - For Gallery preserve Blob ownership when comparing CRC or metadata kernels. For Overlay isolate batched placement from Canvas measurement and presentation. Keep the existing product acceptance thresholds.
