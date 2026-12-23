@@ -32,8 +32,10 @@ changes. Retain applicable license terms and translation permissions.
 
 Use the default community health files where no local policy exists. Local
 issue templates override the entire shared issue-template directory. Keep
-blank issues disabled in the chooser; do not introduce external PR automation
-or broad interaction limits when the native PR restriction already suffices.
+`blank_issues_enabled: false` in the chooser configuration. Reserve any blank
+issue option GitHub shows to maintainers for internal tracking. The label
+documents intended use and does not enforce access. Avoid external PR
+automation and broad interaction limits.
 
 ## Reviewed merge admission
 

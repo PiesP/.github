@@ -2,10 +2,17 @@
 
 These files are intended for the public `PiesP/.github` repository.
 
-`CONTRIBUTING.md` and `SUPPORT.md` provide default guidance when a PiesP
-repository has no corresponding local file. A repository's own file takes
-precedence. Local issue-template configurations do not combine with central
-templates, so this repository does not include an `ISSUE_TEMPLATE` folder.
+Report bugs and request features through the project's GitHub Issues.
+Use private vulnerability reporting for security concerns. External pull
+requests are not accepted. The maintainer, authorized Codex workflows,
+and approved automation use the project's protected pull request process.
+
+GitHub applies [contribution](CONTRIBUTING.md), [support](SUPPORT.md), and
+[security](SECURITY.md) guidance separately when a project lacks its own
+corresponding file. The [shared issue forms](.github/ISSUE_TEMPLATE) provide
+Bug report and Feature request. Defining valid templates or a chooser
+configuration in a project's own `.github/ISSUE_TEMPLATE` directory replaces
+the entire shared set, including the chooser configuration.
 
 [`MAINTENANCE_POLICY.md`](MAINTENANCE_POLICY.md) records common operating
 principles and the reasons for product exceptions. It is a reference, not a
