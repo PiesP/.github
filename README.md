@@ -10,9 +10,9 @@ and approved automation use the project's protected pull request process.
 GitHub applies [contribution](CONTRIBUTING.md), [support](SUPPORT.md), and
 [security](SECURITY.md) guidance separately when a project lacks its own
 corresponding file. The [shared issue forms](.github/ISSUE_TEMPLATE) provide
-Bug report and Feature request. A project with files in its own
-`.github/ISSUE_TEMPLATE` directory replaces the entire shared set, including
-the chooser configuration.
+Bug report and Feature request. Defining valid templates or a chooser
+configuration in a project's own `.github/ISSUE_TEMPLATE` directory replaces
+the entire shared set, including the chooser configuration.
 
 [`MAINTENANCE_POLICY.md`](MAINTENANCE_POLICY.md) records common operating
 principles and the reasons for product exceptions. It is a reference, not a
