@@ -37,6 +37,37 @@ issue option GitHub shows to maintainers for internal tracking. The label
 documents intended use and does not enforce access. Avoid external PR
 automation and broad interaction limits.
 
+## Rapid technology adoption
+
+For authorized maintenance, investigate the newest eligible stable release,
+including majors. AI agents can port breaking changes, test alternatives and
+prepare reviewed PRs without a new decision for each version boundary. Remove
+obsolete compatibility code when supported callers, data and rollback permit.
+Keep isolated nightly and prerelease trials off the default branch. Use
+disposable environments without secrets, write tokens or production data.
+Compare baseline and candidate on matched inputs and verify the claimed
+improvement independently. Record how to restore the previous working state.
+
+Use a minimum of 24 hours from trusted publication to adoption. Raise it to
+at least 72 hours for elevated risk such as a publisher transfer or new
+install-time execution. Hold unknown timestamps, unresolved provenance or
+security concerns regardless of age. Expedite security investigation at once.
+Only an approved, recorded exception for a specific fix may shorten the wait.
+Keep all integrity, review, product and protected checks in force.
+
+Use existing Dependabot schedules for daily discovery where configured.
+[Cooldown](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#cooldown)
+filters version proposals. Check security updates, lockfile deltas including
+transitives, manual pins and elevated risk independently before admission.
+
+For each review period use existing PRs and evidence records. Count each
+repository, dependency and target version once. Report median hours from
+publication to protected landing, open deferrals by reason and oldest age,
+passed versus required checks per candidate, failed versus attempted
+migrations and candidates requiring human decisions versus all candidates.
+Distinguish missing data and pending runs. Give each deferral an owner and
+a concrete retry condition. Use repeated failures to improve the owning check.
+
 ## Reviewed merge admission
 
 The operating model is AI assistance plus one human maintainer. The maintainer
