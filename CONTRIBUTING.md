@@ -1,18 +1,19 @@
-# Contributing to PiesP projects
+# Reporting issues and maintaining PiesP projects
 
 ## Contribution policy
 
-External bug reports and feature requests are welcome through GitHub Issues.
-External pull requests are not accepted. Implementation, documentation,
-maintenance, and release decisions belong to the maintainer and authorized
-automation. Describe the problem and desired behavior, not a patch.
+A single maintainer develops and reviews changes with AI assistance.
+Report bugs and request features through GitHub Issues. Describe what
+happened, what you expected and why it matters. External pull requests
+and patches are not accepted. The maintainer decides what to implement
+and release. Authorized automation may open internal pull requests.
 Report vulnerabilities privately under the repository's security policy.
 Reports do not guarantee implementation, individual support, or a timeline.
 This policy does not restrict rights granted by the applicable license.
 
 ## Maintainer development
 
-Use the target repository's contribution guide and supported environment.
+Use the target repository's development guide and supported environment.
 Describe the user-visible problem, reproduction steps, expected result, and the
 smallest relevant change. Keep unrelated cleanup and dependency upgrades out of
 behavior fixes. Include the checks you ran and any skipped or unavailable scope.
@@ -37,4 +38,4 @@ requirements to make a shared process uniform.
 
 Do not include credentials, private media, local paths, or raw security
 reproduction details in public reports. Follow the repository's SECURITY.md for
-vulnerabilities. Maintainers review changes and validation before integration.
+vulnerabilities. The maintainer reviews changes and validation before integration.
