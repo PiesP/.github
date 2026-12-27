@@ -2,10 +2,12 @@
 
 These files are intended for the public `PiesP/.github` repository.
 
-Report bugs and request features through the project's GitHub Issues.
-Use private vulnerability reporting for security concerns. External pull
-requests are not accepted. The maintainer, authorized Codex workflows,
-and approved automation use the project's protected pull request process.
+One maintainer develops PiesP projects with AI assistance. Use each project's
+GitHub Issues to report bugs or request features. Report vulnerabilities
+privately. External pull requests and patches are not accepted.
+
+The maintainer and authorized automation use protected pull requests.
+The maintainer reviews proposed changes and decides what to merge.
 
 GitHub applies [contribution](CONTRIBUTING.md), [support](SUPPORT.md), and
 [security](SECURITY.md) guidance separately when a project lacks its own
