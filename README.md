@@ -26,12 +26,13 @@ Windows safety rules, and game compatibility checks.
 operating contract. Each project's Windows guide owns its product checks and
 release evidence; the VM controller remains local to the maintainer workspace.
 
-The maintainer's read-only `check.py` inventory and detailed `policy.json` stay
-in the local workspace. They are not part of this repository. Run the
-inventory there to compare declared application-repository settings with
-the current GitHub state. The [maintenance policy](MAINTENANCE_POLICY.md)
-describes the separate documentation-repository checks. Review differences
-before any authorized settings change.
+The maintainer's local inventory compares six application settings profiles
+and this documentation repository with GitHub. A separate public monitor also
+covers the Probably Stolen distribution and the DSH fork, for nine repositories
+in total. Monitoring does not extend the settings or release scope. The
+read-only `check.py` and its `policy.json` stay in the maintainer workspace.
+Review differences before any authorized settings change.
+
 From that workspace, maintainers can use:
 
 ```bash

@@ -111,19 +111,48 @@ and never disable protection, use bypass actors or remove a failing gate to merg
 
 ## Automation ownership
 
-Use each project's primary language for maintained automation. Retire obsolete
-responsibilities before consolidating portable logic. Platform and bootstrap
-constraints can justify a smaller adapter in another language.
+Prefer Rust for portable native tools and TypeScript for browser automation.
+Use a runtime already required at the execution stage. Remove obsolete work
+first, then reuse the platform library or a reviewed helper where it preserves
+the contract. Compare the total set of executable dependencies, including
+installers, build tools and test oracles. Replacing a package with a second
+runtime, a private fork or an unverified parser can increase maintenance.
 
-| Repository | Primary automation language | Reviewable exceptions |
+Keep machine-specific shell orchestration local where possible. Repository
+scripts may still need a small bootstrap, native API access or an independent
+job decision before a trusted runtime is available. Record the reason and the
+change that would make removal safe. Preserve the error paths, negative tests,
+evidence and recovery behavior when moving a check.
+
+| Repository | Maintained automation | Boundaries to preserve |
 | --- | --- | --- |
-| `browser-core` | TypeScript | The setup fixture and runner-owned JavaScript Action have separate runtime-selection boundaries, documented in [the core automation catalog](https://github.com/PiesP/browser-core/blob/master/automation/README.md). Review their adapters when runner bootstrap or supported Node versions change. The consumer-impact classifier runs as dependency-free TypeScript after Node selection. |
-| `wasm-motion-converter` | TypeScript | Protected release provenance uses pinned `setup-project` before dependency-free `verify-source.ts`; no release `.mjs` selector remains. Windows TypeScript runs under the qualified portable Node with its complete import closure and media/profile evidence; review that contract when Node or bundled assets change. Retain the browser service worker as a separate runtime contract. |
-| `xcom-enhanced-gallery` | TypeScript | Protected release provenance uses pinned `setup-project` before dependency-free `verify-source.ts`; no release `.mjs` selector remains. Bash Git hook guards run independently of CI setup. Windows validation uses TypeScript; native PowerShell and bounded embedded C# retain Windows API operations. Review these adapters if the native APIs or execution stage change. |
-| `yt-live-chat-overlay` | TypeScript | Dependency-free preinstall checks, Git hooks, browser-direct fixture JavaScript, and native Windows PowerShell retain their execution contracts. [YT #269](https://github.com/PiesP/yt-live-chat-overlay/issues/269) qualified host ZIP preparation and its test callers under historical Node 26.9.0, including actual Windows manager installation. [YT #270](https://github.com/PiesP/yt-live-chat-overlay/issues/270) qualified the immutable YT-owned Node 24 SARIF Action in the scanner container. Review these contracts when the ZIP API, store package, transport, runtime, callers or scanner/upload interface changes. Semgrep's own Python runtime remains a separate third-party requirement. |
-| `DarkReNamer` | Python for portable tooling; PowerShell for Windows, Hyper-V and UI integration | Windows PowerShell retains compiled guest CRC32 and bounded CLR/native interop and stream operations; review when journal compatibility, native APIs or handle/stream contracts change. CI retains trusted Bash source classification and tree guards before tool setup; review if a trusted pre-tool runtime is established. The Wine gallery was retired. |
-| `peglin-korean-revised` | Python | Minimal launch adapters or bounded inline Python where extraction would weaken trusted publication validation. |
+| `browser-core` | TypeScript | The [automation catalog](https://github.com/PiesP/browser-core/blob/master/automation/README.md) covers the pre-setup shell, setup fixture and runner-owned JavaScript Actions. Reassess these when the bootstrap runtime changes. |
+| `wasm-motion-converter` | TypeScript and owned Rust/Wasm builds | Cloudflare Pages builds the source independently. [Production verification](https://github.com/PiesP/wasm-motion-converter/blob/master/.github/workflows/deployment-verification.yaml) compares the served generation with the triggering push CI commit and artifact. Keep FFmpeg and the pinned Java model checker for their independent tests. |
+| `xcom-enhanced-gallery` | TypeScript | Keep source eligibility checks before release, Firefox provisioning on fresh runners and Windows API access through the native adapters. Revisit these when an equivalent supported runner is available. |
+| `yt-live-chat-overlay` | TypeScript | Production and development userscripts must preserve metadata, grants and fallback behavior. Headless and installed Firefox share the BiDi transport but own their browser lifetimes separately. Keep native Windows input checks and the runner-owned SARIF Action. |
+| `DarkReNamer` | Rust for native checks, Python for existing portable validators, PowerShell for Windows integration | The [decoder proof runner](https://github.com/PiesP/DarkReNamer/blob/master/DEVELOPMENT.md#journal-contract-checks) uses the repository Rust toolchain. Kani uses its own pinned compiler. Keep protected source selection, bounded journal-model checks, Windows guest and recovery contracts. Review the scanner build lock separately from the product lock. |
+| `peglin-korean-revised` | Python for translation tooling, C# for the game plugin | Preserve the locked build, ordered token extraction, count-based translation checks and diagnostics across supported Python versions. Reassess the runtime when asset extraction and validation can move together. |
 | `.github` | Documentation only | No automation runtime or executable tooling. |
+
+The browser consumers pin [the change classification Action](https://github.com/PiesP/browser-core/blob/master/automation/README.md#consumer-workflow-change-classification)
+independently of the runtime gitlink. Consumer repositories own path policy
+and the handling of failed jobs. Preserve the trusted base classifier on pull
+requests and merge groups, full selection when it is unavailable and the
+existing event-specific CI and security decisions. Keep summary jobs free of
+unnecessary checkout, write authority and project dependencies.
+
+Two other public projects have separate operating contracts. The
+[Probably Stolen distribution](https://github.com/PiesP/probably-stolen-korean/blob/master/CONTRIBUTING.md)
+uses Python's standard library for its public checks and the .NET SDK for
+compiler tests. The [DSH fork](https://github.com/PiesP/dsh-novel-solo-ko/blob/master/.github/workflows/ci.yml)
+runs its existing Node checks without upstream publishing automation. Monitoring
+those repositories does not grant a release or change their settings.
+
+[YT #269](https://github.com/PiesP/yt-live-chat-overlay/issues/269) qualified
+the host ZIP preparer under Node 26.9.0. [YT #270](https://github.com/PiesP/yt-live-chat-overlay/issues/270)
+qualified the repository-owned Node 24 SARIF Action in the scanner container.
+Semgrep's Python runtime belongs to the scanner. Recheck these boundaries
+when the ZIP API, store package, runtime or scanner interface changes.
 
 YT's host ZIP preparer requires the exact current `.node-version` runtime
 declared in its [runtime pin](https://github.com/PiesP/yt-live-chat-overlay/blob/master/.node-version).
@@ -275,16 +304,16 @@ reviewable changes; maintenance closure does not establish release acceptance.
 
 ### Dependency security monitoring
 
-Keep ordinary Dependabot version updates, Dependency Graph alerts/security
-updates, and the existing OSV checks distinct. GitHub's
-[20 October 2026 support announcement](https://github.blog/changelog/2026-10-20-dependabot-now-supports-npm-12-pnpm-11-and-12-and-bun-1-4/)
-documents a limitation for pnpm 12 lockfiles containing two YAML documents:
-version updates work, while the graph can omit dependencies and therefore
-cannot create their alerts or security updates; existing alerts may close.
-Keep those features enabled, but verify actual graph ingestion before claiming
-coverage. An empty or closed alert list is not a clean dependency assessment.
+Check Dependabot version updates, Dependency Graph ingestion, security
+alerts and OSV results separately. GitHub's
+[20 October 2026 announcement](https://github.blog/changelog/2026-10-20-dependabot-now-supports-npm-12-pnpm-11-and-12-and-bun-1-4/)
+confirms pnpm 12 version support. Verify actual coverage by comparing the
+repository's exported SBOM with the package names and versions in each
+lockfile document. The application graph can appear complete while packages
+that bootstrap pnpm are absent. Keep the alert and security update features
+enabled. An empty alert list gives no assurance about omitted packages.
 
-The four JavaScript repositories retain their existing weekly and manual
+The four browser repositories retain their existing weekly and manual
 security workflows. Their OSV path scans the checked-in lockfile documents,
 including a native package-manager bootstrap graph where present and the
 checked-out core submodule where applicable. Review the actual scan and
@@ -404,7 +433,7 @@ Vite+ does not require moving every setting into one file or enabling caching.
 A shared provider change must land and be verified before a consumer adopts its
 immutable Action pin. Record old/new `packages/core` gitlinks and shared Action
 commit SHAs, with qualification and rollback, independently; inspect nested core
-verification commands during final reconciliation. Keep `browser-core` private
+verification commands during final reconciliation. Keep the `@piesp/browser-core` package private
 with raw TypeScript exports, no required distribution build, `vp pack` or npm
 publication, and its supported Node matrix. Consumers retain privileged workflows,
 source eligibility, release/deployment decisions and required-check ownership.
